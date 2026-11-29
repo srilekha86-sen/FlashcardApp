@@ -1,62 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flashcard App</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-   
-  <div id="createcard"> 
-    <! In this section we are creating flash card>
-  
-  <div id="cardformbox" hidden> 
-    <button id="toggleform">Add card</button>
-    
-    <form id="cardform" >
-    <div class="form-group">
-      <label for="question">Question: </label>
-      <input type="text" id ="question">
+  <header>
+    <div class="container">
+      <div class="nav">
+        <h1>Flashcards</h1>
+        <div>
+        <button id="newcardbtn">New Card</button>
+      </div>
+      </div>
     </div>
-    
-    <div class ="form-group">
-      <label for="answer">Answer: </label>
-      <input type="text" id ="answer">
-    </div>
-    <button type="submit">Save</button>
-  </form>
-</div>
-  </div>
+  </header>
+      <dialog id="cardformbox">
+        <form id="cardform">
+          <div class="form-group">
+            <label for="question">Question: </label>
+            <input type="textarea" id="question">
+      
+            <label for="answer">Answer: </label>
+            <input type="textarea" id="answer">
+          </div>
+          <button type="submit" onclick="addCard()">Save</button>
+        </form>
+      </dialog>
   <div id="panels">
-<section id="managecard">
-  <h2>FLASHCARD DECK</h2>
-  <Ul id="cardlist"></Ul>
-  <button id="startbutn" disabled>Start Studying</button>
+    <section id="managecard">
+      <h2>CARD LIBRARY</h2>
+      <Ul id="cardlist"></Ul>
+      <button id="startbutn" disabled>Start Studying</button>
+    </section>
 
-</section>
+    <section id="studysession">
+      <h2>RAPID TEST</h2>
+      <p id="progress"> </p>
+      <div class="flip-scene" id="flip-scene">
+        <div class="flip-inner" id="flip-inner">
+          <div class="face front" id="card-front"></div>
+          <div class="face back" id="card-back"></div>
+        </div>
+      </div>
 
-<section id="studysession">
-  <h2>RAPID TEST</h2>
-  <p id="progress"> </p>
-  <div class="flip-scene" id="flip-scene">
-  <div class="flip-inner" id="flip-inner">
-    <div class="face front" id="card-front"></div>
-    <div class="face back" id="card-back"></div>
+      <div id="grade-row" hidden>
+        <button id="wrong-btn">Incorrect</button>
+        <button id="right-btn">Correct</button>
+      </div>
+
+      <button id="end-btn">End session</button>
+
+    </section>
   </div>
-</div>
-
-  <div id="grade-row" hidden>
-      <button id="wrong-btn">Incorrect</button>
-      <button id="right-btn">Correct</button>
-    </div>
-
-    <button id="end-btn">End session</button>
-
-</section>
-</div>
 
 
   <script src="script.js"></script>
 </body>
+
 </html>
