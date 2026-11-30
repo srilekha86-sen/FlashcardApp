@@ -9,54 +9,66 @@
 </head>
 
 <body>
-  <header>
-    <div class="container">
-      <div class="nav">
-        <h1>Flashcards</h1>
-        <div>
-        <button id="newcardbtn">New Card</button>
-      </div>
-      </div>
+  
+<main>
+  <div id="heading">
+  <h1>FlashCard</h1>
+  <button id="toggle-form" class="primary" style="margin-left:16px;">Hide form</button>
+  </div>
+  <div class="card" id="form-card">
+      <form id="card-form">
+        <label for="question">Question</label>
+        <input type="text" id="question" required="" autocomplete="off">
+        <label for="answer">Answer</label>
+        <input type="text" id="answer" required="" autocomplete="off">
+        <button type="submit" class="primary">Add card</button>
+      </form>
+  </div>
+  <div class="layout">
+  <section id="deck-section">
+    <h1>Library</h1>
+    <div class="card">
+      <ul id="card-list">
+        <li>
+          <div>
+          <div class="q"></div>
+        </div>
+        <button class="del">Delete</button></li>
+      </ul>
+      <p id="empty-msg" class="empty" hidden="">No cards yet. Add your first one above.</p>
     </div>
-  </header>
-      <dialog id="cardformbox">
-        <form id="cardform">
-          <div class="form-group">
-            <label for="question">Question: </label>
-            <input type="textarea" id="question">
-      
-            <label for="answer">Answer: </label>
-            <input type="textarea" id="answer">
-          </div>
-          <button type="submit" onclick="addCard()">Save</button>
-        </form>
-      </dialog>
-  <div id="panels">
-    <section id="managecard">
-      <h2>CARD LIBRARY</h2>
-      <Ul id="cardlist"></Ul>
-      <button id="startbutn" disabled>Start Studying</button>
-    </section>
+    <button id="start-btn" class="primary">Start Studying</button>
+  </section>
 
-    <section id="studysession">
-      <h2>RAPID TEST</h2>
-      <p id="progress"> </p>
-      <div class="flip-scene" id="flip-scene">
+  <section id="study-section">
+    <h1>Test yourself</h1>
+    <div id="session" hidden="">
+      <div class="progress" id="progress">0 cards left · 1 correct</div>
+      <div class="flip-scene" id="flip-scene" role="button" tabindex="0" aria-label="Flip card">
         <div class="flip-inner" id="flip-inner">
-          <div class="face front" id="card-front"></div>
-          <div class="face back" id="card-back"></div>
+          <div class="face front"><span id="study-q">who is the prime minister of india</span></div>
+          <div class="face back"><span id="study-a">modi</span></div>
         </div>
       </div>
-
-      <div id="grade-row" hidden>
-        <button id="wrong-btn">Incorrect</button>
-        <button id="right-btn">Correct</button>
+      <p class="hint" id="hint">Did you get it right?</p>
+      <div class="row" id="grade-row" hidden="">
+        <button id="wrong-btn" class="danger">Incorrect</button>
+        <button id="right-btn" class="primary">Correct</button>
       </div>
-
+    </div>
+    <div id="results" class="card results">
+      <p id="results-text">Session complete! You got all 1 card right on the first try.</p>
+      <div class="row" style="justify-content:center">
+        <button id="again-btn" class="primary">Study again</button>
+        <button id="back-btn">Done</button>
+      </div>
+    </div>
+    <div class="row">
       <button id="end-btn">End session</button>
-
-    </section>
+    </div>
+  </section>
   </div>
+</main>
 
 
   <script src="script.js"></script>
