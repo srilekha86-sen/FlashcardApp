@@ -2,13 +2,16 @@ let cards = [];
 let current = 0;
 let STORE_KEY = "flashcards-deck";
 
-try {
-  let saved = localStorage.getItem(STORE_KEY);
-  if (saved) cards = JSON.parse(saved) || [];
-} catch (e) { cards = []; }
+function saveDeck(){
+    sessionStorage.setItem("deck",JSON.stringify(cards));
+}
 
-function save() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(cards)); } catch (e) {}
+function loadDeck(){
+    let saved = sessionStorage.getItem("deck");
+    if(saved){
+        cards = JSON.parse(saved);
+    }
+    renderList();
 }
 
 const form = document.getElementById("card-form");
@@ -42,7 +45,7 @@ function renderList() {
     del.className = "del"; del.textContent = "Delete";
     del.addEventListener("click", function () {
       cards.splice(i, 1);
-      save();
+      saveDeck();
       renderList();
       resetSession();
     });
@@ -59,7 +62,7 @@ form.addEventListener("submit", function (e) {
   let a = aInput.value.trim();
   if (!q || !a) return;
   cards.push({ q: q, a: a });
-  save();
+  saveDeck();
   renderList();
   form.reset();
   qInput.focus();
@@ -72,7 +75,8 @@ let total = 0;
 let flipped = false;
 
 function updateProgress() {
-  progress.textContent = queue.length + (queue.length === 1 ? " card left" : " cards left") + " \u00b7 " + rightCount + " correct";
+  progress.textContent = queue.length + (queue.length === 1 ? " card left" : " cards left")
+   + " \u00b7 " + rightCount + " correct";
 }
 
 function showCard() {
@@ -162,3 +166,4 @@ toggleBtn.addEventListener("click", function () {
 
 renderList();
 resetSession();
+loadDeck();
