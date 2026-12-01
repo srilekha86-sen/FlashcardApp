@@ -28,9 +28,8 @@ body {
    gap: 20px;
    
 }
-#toggleform button{
+#toggle-form button{
   margin-left:16px;
-
 }
 main{
    max-width: 1000px; 
@@ -49,7 +48,7 @@ main{
     align-items: start; 
   }
 
-  .card { 
+  .card : { 
     background-color: #f8a3a37c;
     border: 1px solid white; 
     border-radius: 12px; 
@@ -64,7 +63,6 @@ main{
     box-sizing: border-box; 
     padding: 10px; margin-bottom: 12px;
     font: inherit;
-    background:;
     border: 1px solid; 
     border-radius: 8px; 
 }    
@@ -96,12 +94,19 @@ button:hover{
   text-align: left; 
 }
 li button{
-
-  position:-webkit-sticky;
-
-
+  margin-left: auto;
+  font-family: inherit;
+  animation: wobble 0.5s ease;
+  transform: scale(1.2);
 }
-
+@keyframes wobble{
+  0%{transform: rotate(0deg);}
+  25%{transform: rotate(-15deg);}
+  50%{transform: rotate(15deg);}
+  75%{transform: rotate(-10deg);}
+  100%{transform: rotate(0deg);}
+  
+}
 li::before{
   content: "\1F4D5";        
   font-size: 1.1rem;
@@ -112,16 +117,17 @@ li:last-child {
    border-bottom: 0;
    }
 li 
-.q { font-weight: 600; } li
-.a { color:#f8a3a37c; font-size: .9rem; 
+.q { font-weight: 600; } 
+li
+.a { color:#0501017c; font-size: .9rem; 
 }
 .empty {
-color:#f8a3a37c; margin: 0;
-border:  1px solid #ccc;
-
+color:#0705057c; margin: 0;
  }
 .row {
-   display: flex; gap: 8px; flex-wrap: wrap; align-items: center; 
+   display: flex; 
+   gap: 8px; flex-wrap: wrap;
+  align-items: center; 
   }
 .flip-scene { perspective: 1000px; 
   height: 200px;
@@ -149,16 +155,27 @@ border:  1px solid #ccc;
    font-size: 1.25rem; overflow: auto; 
   }
 .face.back { transform: rotateY(180deg); 
-  color:#f8a3a37c ;
+  color:#050505d9 ;
    font-weight: 600; }
-.hint { color:#f8a3a37c ; 
+.hint { color:#0d0c0cc0 ; 
   font-size: .9rem;
    text-align: center;
     margin: 0 0 16px; }
-button.danger { color:;
-   border-color: ; }
 .row + .row { margin-top: 12px; }
 .results { text-align: center; }
-@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
-.progress { color:; font-size: .9rem; margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) 
+ { .flip-inner { transition: none; } }
+.progress { color:black; font-size: .9rem; margin-bottom: 8px; }
 [hidden] { display: none !important; }
+#end-btn{
+  animation: wobble 0.5s ease;
+  transform: scale(1.2);
+  font-family: inherit;
+}
+@keyframes wobble {
+   0%{transform: rotate(0deg);}
+  25%{transform: rotate(-15deg);}
+  50%{transform: rotate(15deg);}
+  75%{transform: rotate(-10deg);}
+  100%{transform: rotate(0deg);}
+}

@@ -1,13 +1,12 @@
 let cards = [];
-let current = 0;
 let STORE_KEY = "flashcards-deck";
 
 function saveDeck(){
-    sessionStorage.setItem("deck",JSON.stringify(cards));
+    sessionStorage.setItem("flashcards-deck",JSON.stringify(cards));
 }
 
 function loadDeck(){
-    let saved = sessionStorage.getItem("deck");
+    let saved = sessionStorage.getItem("flashcards-deck");
     if(saved){
         cards = JSON.parse(saved);
     }
@@ -49,7 +48,8 @@ function renderList() {
       renderList();
       resetSession();
     });
-    li.appendChild(text); li.appendChild(del);
+    li.appendChild(text); 
+    li.appendChild(del);
     list.appendChild(li);
   });
   emptyMsg.hidden = cards.length > 0;
@@ -61,7 +61,7 @@ form.addEventListener("submit", function (e) {
   let q = qInput.value.trim();
   let a = aInput.value.trim();
   if (!q || !a) return;
-  cards.push({ q: q, a: a });
+  cards.push({ id: Date.now(), q: q, a: a });
   saveDeck();
   renderList();
   form.reset();
@@ -99,7 +99,7 @@ function showResults() {
 }
 
 function startSession() {
-  queue = cards.map(function (c, i) { return i; });
+  queue = cards.map((c, i) => i);
   for (let i = queue.length - 1; i > 0; i--) {
     let j = Math.floor(Math.random() * (i + 1));
     let t = queue[i]; queue[i] = queue[j]; queue[j] = t;
@@ -164,6 +164,5 @@ toggleBtn.addEventListener("click", function () {
   if (!formCard.hidden) qInput.focus();
 });
 
-renderList();
 resetSession();
 loadDeck();
