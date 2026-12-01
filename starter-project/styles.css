@@ -28,7 +28,10 @@ body {
    gap: 20px;
    
 }
+#toggleform button{
+  margin-left:16px;
 
+}
 main{
    max-width: 1000px; 
    margin: 0 auto; 
