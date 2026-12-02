@@ -80,7 +80,8 @@ function updateProgress() {
 }
 
 function showCard() {
-  if (queue.length === 0) { showResults(); return; }
+  if (queue.length === 0) {
+     showResults(); return; }
   let card = cards[queue[0]];
   studyQ.textContent = card.q;
   studyA.textContent = card.a;
