@@ -48,7 +48,7 @@ main{
     align-items: start; 
   }
 
-  .card : { 
+  .card{ 
     background-color: #f8a3a37c;
     border: 1px solid white; 
     border-radius: 12px; 
